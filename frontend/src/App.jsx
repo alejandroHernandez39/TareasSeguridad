@@ -4,7 +4,10 @@ export default function App() {
   const [tasks, setTasks] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:4000/api/tasks")
+    fetch("http://localhost:4000/api/tasks", {
+      method: "GET",
+      credentials: "include"
+    })
       .then(res => res.json())
       .then(data => setTasks(data))
       .catch(err => console.error(err));

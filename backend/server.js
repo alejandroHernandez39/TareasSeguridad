@@ -2,6 +2,7 @@ import express from "express";
 import taskRoutes from "./routes/taskRoutes.js";
 import connectDB from "./config/db.js";
 import cors from "cors";
+import cookieParser from "cookie-parser";
 
 const app = express();
 app.use(express.json());
@@ -11,6 +12,8 @@ app.use(cors(
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     credentials: true}
 ));
+
+app.use(cookieParser());
 
 connectDB();
 
